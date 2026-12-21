@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>我们的小日子</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#243c35;font:16px/1.55 system-ui,"PingFang SC",sans-serif}main{margin:auto;max-width:530px;padding:clamp(20px,5vh,54px) 22px 40px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:13px;letter-spacing:2px;font-weight:650}i{color:#c64d35;font-style:normal}h1,h2{font-family:Songti SC,STSong,serif;line-height:1.52}h1{font-size:36px;letter-spacing:2px;margin:16px 0 4px}h2{font-size:23px;margin:20px 0}p{margin:12px 0}small,summary{display:block;color:#596961;font-size:14px;line-height:1.75}svg{width:100%;display:block;margin:22px 0 12px}button,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:12px 4px;touch-action:manipulation}button:disabled{opacity:.4}.go{background:#244a40;color:white;border-radius:30px;font-weight:bold;padding:15px 24px;width:100%}footer{margin:20px 0 10px}footer .go{width:64%}.opt{display:flex;text-align:left;align-items:center;gap:12px;background:#fffdf8;border:1.5px solid #deddd1;border-radius:16px;width:100%;margin:10px 0;padding:15px 13px}.opt span{font:italic 19px Georgia;color:#b04a36;min-width:20px}.opt[aria-pressed=true]{background:#e4eee1;border-color:#245340;box-shadow:inset 0 0 0 1px #245340}aside{height:5px;background:#e6e2d6;border-radius:9px;margin:16px 0 24px}aside div{background:#d65d40;height:100%;border-radius:9px}textarea{width:100%;height:112px;padding:12px;border:1px solid #bcbcaf;background:#fffdf8;border-radius:14px}details{margin:14px 0}summary{cursor:pointer;text-decoration:underline}article{padding:12px 0;border-bottom:1px solid #ddd7c8}b{font-size:14px}#msg{color:#ae402d}label{display:block;font-size:14px;margin:16px 0}input{accent-color:#244a40;width:17px;height:17px;vertical-align:middle}button:active{transform:scale(.99)}
+</style><main id="app"></main><script>
+const Q=`周六突然空出一整天，最近也不缺觉。哪种过法最让你期待？|一个人慢慢逛，想去哪就去哪|约上朋友，去试点没玩过的|和对象窝在家里，做饭看电影|把一直惦记的小计划做完
+你已经换好衣服，对象突然要加班，今晚见不成了。你最可能先回哪句？|“好，你忙吧。”先自己消化一下|“我挺失落的，盼了一天了。”|“那咱俩改哪天？现在定一下吧。”|“你那边还好吗？要忙到几点？” 
+朋友想借一件你很喜欢、又不好买到的衣服去参加婚礼。你有点舍不得，会怎么做？|借给她，提醒一下怎么打理|说这件舍不得借，陪她挑一件别的|先问清去哪儿穿、什么时候还|心里不太乐意，但开口拒绝更难，还是借了
+你跟对象讲了一件工作上的糟心事。他接下来做什么，你会最舒服？|问一句“后来呢”，让我把话说完|抱抱我，先陪我缓一会儿|帮我琢磨下次碰到该怎么回|带我出去吃点好的，先换换心情
+两个人攒的钱够出去玩一趟，花完要过几个月才攒得回来。基本开销不受影响。你更倾向哪种安排？|趁都有空，按原计划玩个痛快|缩短行程，最想去的地方照去|等手头再宽裕点，按原计划去|留着这笔钱，平时多安排几次小约会
+你发现朋友们周末聚了一次，没叫你。你还不知道原因。脑子里最先冒出来的念头是？|是不是我最近哪句话让人不舒服了|可能临时凑上的，碰巧没赶上|原来我们几个的关系跟我想的有点不一样|下次我来约一回，看看大家怎么说
+你俩因为一件小事越说越冲。你已经听不进去几句话了，平时你更常怎么做？|还是想当场说完，拖着更难受|说好晚点再谈，先分开静一静|话越来越少，等对方先缓下来|先找个台阶和好，事情之后再说
+你很想吃火锅，对象说想吃烤肉。两家都不排队，你也能吃烤肉。你一般会怎么选？|直接说今天特别想吃火锅，争取一下|吃烤肉吧，看他吃得开心我也开心|看上次听谁的，这次换个人定|再找一家两个人都挺想吃的
+试了很久的事终于做成了，你第一时间发消息告诉对象。哪句回复最让你高兴？|“快讲讲！最后那关你怎么搞定的？”|“我就记得你那几天熬得多辛苦。”|“啊啊啊成了！我也跟着开心！”|“今晚我订地方，咱俩庆祝一下！” 
+上次因为加班没见成面。第二天他有空了，哪件事最能弥补你昨天的失落？|认真说一句“白准备了那么久，挺扫兴吧”|他主动把下次约会的时间和地方安排好|说好以后有加班的苗头就早点告诉我|昨天就翻篇了，今天照常相处就好
+你俩出去旅行，到了才发现最期待的店关了，附近也不熟。你通常会先做什么？|马上查附近评价，挑个靠谱的替代|沿街走走，看哪家顺眼就进去|问对象想怎么办，这回跟着他走|先在门口吐槽一会儿，缓过劲再找
+有一件自己的烦心事，还没想好怎么说。对象看出你不对劲，过来问你。你通常会怎么回应？|边讲边理，自己也能慢慢想明白|简单说个大概，等想清楚了再细聊|先说想自己待会儿，消化完再决定讲不讲|习惯先说没事，但心里希望他再问一句
+对象和朋友吃饭，平常这个点早回了，今天比平时晚了两小时，没说几点散。你通常会怎么做？|发一句“还顺利吗”，确认人没事就行|想知道大概几点结束，好安排自己这边|照常做自己的事，等他忙完联系|会反复看手机，但怕扫兴，先不问
+你俩一起做饭，最近总是你收拾厨房，今天你实在有点烦了。你最可能怎么做？|直接说“今天你来洗吧，我歇会儿”|找个时间一起把平时的分工重新排一下|今天先放着，看看他会不会注意到|顺手做完，再想想他在别处也没少干
+对象送你一件挺贵、但你大概率用不上的礼物，还能退换。你会怎么处理？|告诉他更想要哪件，约他一起换|留下来，看到它就会想起他挑礼物的心意|这次收下，以后提前告诉他自己喜欢什么|跟他商量退掉，钱留给两个人一起用
+吵完架，事情已经讲清楚了，可你心里还有点堵。什么最能让你感觉你俩真的和好了？|他能说出来我刚才到底委屈在哪儿|两个人抱一会儿，能自然地亲近起来|说好下次再遇到这事，具体怎么处理|一起干点平常的小事，慢慢恢复日常
+好朋友临时找你倾诉，你刚下班，累得只想睡。你平时最可能怎么做？|先接起来，聊多久看她的状态|问问是不是急事，不急就约明天|告诉她我现在能专心听十分钟|先不回，等有精力了再好好聊
+假如接下来一个月你俩都很忙，能见面的时间少了。你最想保留哪件事？|每天睡前聊几分钟，哪怕只说点琐事|每周留一段完整时间，见面时专心相处|碰到好玩的就随手发，回复不用赶|忙不过来时能互相搭把手，少操点心
+你说今天想一个人待着，对象答应了。到了晚上，哪种做法最合你心意？|等我主动找他，让我彻底放空|发句“我在，想聊就找我”，不用我回|按平时的习惯道晚安，别的小事明天说|晚点再问问我，好些了没、想不想聊
+回想最近一个月，你最希望对象多懂你哪一点？|我说出来的难处，有时候只想让你听一听|有些事我能自己做，可你主动做我会很开心|我偶尔想独处，咱俩的感情还是好好的|有些小事你说了就记得做，我会特别踏实`.split('\n').map(x=>x.trim().split('|'))
+const app=document.querySelector('main'),keys='ABCDX',topbar=s=>'<header><span><i>●◐</i>　我们的小日子</span>'+s+'</header>'
+let n=-1,R=[],start=null
+function home(){app.innerHTML=topbar('生活问卷')+`<svg viewBox="0 0 360 155" aria-hidden="true"><rect width="360" height="155" rx="22" fill="#e6ead8"/><circle cx="277" cy="43" r="25" fill="#f4b84e"/><path d="M0 107 Q100 15 223 96T360 65V133Q360 155 338 155H22Q0 155 0 133" fill="#afc5ac"/><ellipse cx="180" cy="128" rx="138" ry="13" fill="#829e88"/><g fill="none" stroke-width="10"><circle cx="83" cy="94" r="20" stroke="#d65839"/><circle cx="269" cy="99" r="17" stroke="#245047"/></g><path d="M88 58H182Q182 133 137 133T88 58" fill="#d65839"/><path d="M188 77H266Q266 134 227 134T188 77" fill="#245047"/><g fill="none" stroke="#fff9e8" stroke-width="3" stroke-linecap="round"><path d="M132 47q-13-11 0-20t0-17M151 47q-11-7 0-17M223 66q-14-11 0-23t0-18"/><path d="M126 94q9 11 18 0M221 103q7 8 14 0"/></g></svg>
+<h1>换作你，会怎么选？</h1><small>20 个生活片段　·　约 5 分钟　·　不限时</small><p>想想最近真实发生过的小事。选最像平时的你的那一项，哪怕它和你理想中的做法不一样。</p>
+<small>这是一份给两个人聊日常的问卷。结果码包含你的选择、改选次数和每题用时。分享后，对方可以把它交给 AI 解读相处偏好。没有标准答案，也不做心理诊断。</small>
+<label><input id="timed" type="checkbox" checked> 记录每题用时（切到后台暂停，可取消）</label>
+<button class="go" onclick="begin()">开始答题　→</button><p><small>可以跳题。答案只在当前页面，刷新会清空。最后由你决定是否分享。</small></p>`}
+let timed
+function begin(){timed=document.querySelector('#timed').checked;R=Q.map(()=>({a:'',t:0,c:0,b:false}));show(0)}
+function tick(){if(start!==null){R[n].t+=performance.now()-start;start=null}}
+function resume(){if(timed&&n>=0&&n<Q.length&&!document.hidden)start=performance.now()}
+document.addEventListener('visibilitychange',()=>{tick();if(document.hidden&&timed&&R[n])R[n].b=true;resume()})
+function choose(k){let r=R[n];if(r.a&&r.a!==k)r.c++;r.a=k;document.querySelectorAll('[data-k]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===k));document.querySelector('#next').disabled=false}
+function show(i){tick();n=i;window.scrollTo(0,0);if(n===Q.length)return finish()
+let [q,...opts]=Q[i];app.innerHTML=topbar(String(i+1).padStart(2,'0')+' / 20')+'<aside><div style="width:'+(i+1)*5+'%"></div></aside><h2>'+q+'</h2>'+opts.map((x,j)=>'<button class="opt" data-k="'+keys[j]+'" aria-pressed="false" onclick="choose(this.dataset.k)"><span>'+keys[j]+'</span>'+x+'</button>').join('')+`<footer><button ${i?'':'disabled'} onclick="show(n-1)">← 上一题</button><button id="next" class="go" disabled onclick="show(n+1)">${i===19?'查看结果码':'下一题'}　→</button></footer><button data-k="X" onclick="choose('X')" aria-pressed="false">都不像 / 跳过</button><small id="skip"></small>`
+let x=app.querySelector('[data-k=X]');x.style.cssText='display:block;margin:auto;font-size:14px';if(R[n].a)choose(R[n].a);resume()}
+const tags='空闲 失约回应 借衣 倾诉 旅行预算 落单 争执 吃饭 分享好事 失约弥补 变故 烦心事 晚归 家务 礼物 和好 朋友求助 忙碌 独处 期待'.split(' ')
+function code(){return '小日子V1｜题号·选择'+(timed?'·前台秒数':'')+'（改=改选次数，*=曾切后台，X=跳过）\n'+R.map((r,i)=>(i+1)+tags[i]+r.a+(timed?'/'+(r.t/1000).toFixed(1):'')+(r.c?'改'+r.c:'')+(r.b?'*':'')+' '+(r.a==='X'?'跳过':Q[i][keys.indexOf(r.a)+1])).join('\n')+'\nEND20'}
+function finish(){app.innerHTML=topbar('20 / 20')+`<h1>写完啦。</h1><p>共选了 ${R.filter(r=>r.a!=='X').length} 题。可以先看看，再决定要不要发给对方。</p><small>结果码里能直接读到答案，请只发给你信任的人。网页不会自动发送。</small><p><textarea readonly aria-label="结果码"></textarea></p><button class="go" onclick="copyCode()">复制完整结果码</button><p id="msg" role="status"></p><small>复制后粘贴到微信，检查最后一行有 END20。</small><details><summary>查看每题记录或修改</summary>${Q.map((q,i)=>'<article><b>'+(i+1)+'. '+q[0]+'</b><p>'+code().split('\n')[i+1]+'</p><button onclick="show('+i+')">修改本题 →</button></article>').join('')}</details><button onclick="if(confirm('清空所有答案？')){n=-1;R=[];home();scrollTo(0,0)}">清空并退出</button>`;app.querySelector('textarea').value=code()}
+async function copyCode(){let el=app.querySelector('textarea'),ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch{el.focus();el.select();el.setSelectionRange(0,el.value.length);try{ok=document.execCommand('copy')}catch{}}document.querySelector('#msg').textContent=ok?'已复制，可以去微信粘贴了。':'请长按结果框，选择「全选」再点「复制」。'}
+home()
+</script><style>[data-k=X][aria-pressed=true]{color:#a53722;text-decoration:underline;font-weight:bold}</style></html>
