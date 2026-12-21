@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>十维 · 综合认知能力测试</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#112e3b;font:16px/1.65 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:20px 17px 60px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{margin-bottom:20px;font-weight:700}b,time{font-variant-numeric:tabular-nums}time{font:600 20px monospace}small,p{color:#526975}small{font-size:14px}h1{font-size:clamp(25px,6vw,34px);margin:0;letter-spacing:1px}h2{font-size:21px;line-height:1.55}section,.panel{padding:20px;background:white;border-radius:20px;margin:14px 0}section{background:#103743;color:white;overflow:hidden;position:relative;padding:26px 22px}section small{color:#a5ddd7}section .row{margin-top:22px;justify-content:flex-start;gap:25px}section b{font-size:24px}button{font:inherit;color:inherit;background:white;border:1px solid #d3dfe3;padding:12px;border-radius:13px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45}button.main{background:#00796c;color:white;border:none;font-weight:650;flex:1}.wide,.opt,textarea{width:100%}.wide{margin:8px 0}.opt{text-align:left;display:flex;gap:14px;margin:11px 0;align-items:center;padding:15px}.opt b{color:#00796c}.on{background:#ddf6ee;border-color:#008976;color:#005a50}.track{background:#dde6ea;height:6px;border-radius:8px;overflow:hidden;margin:9px 0 16px}.track div{height:100%;background:#009783}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.grid button{padding:8px 0}.flag{box-shadow:inset 0 -4px #ecaa33}.question{white-space:pre-wrap;font-size:18px;line-height:1.8;font-weight:550;overflow-wrap:anywhere;margin:25px 0}.figure{font:clamp(15px,4.4vw,21px)/2.2 monospace;text-align:center;white-space:pre;letter-spacing:0}.plain{background:none;border:0;color:#006f66;padding:8px 3px;font-size:15px}textarea{font:14px/1.55 monospace;height:170px}summary{cursor:pointer;padding:10px 0}details{border-bottom:1px solid #dbe4e6}#art{display:block;margin:0 auto 12px;width:100%;height:115px}em{color:#a44719;font-style:normal}mark{background:#cef5e9;color:#06594f;padding:3px 8px;border-radius:6px}#warn{color:#ad4114}
+</style><main><header><span>◈　十维</span><time id="clock"></time></header><div id="warn"></div><div id="app"></div></main>
+<script>let seed=372149
+const names='逻辑推理 图形规律 空间想象 数量关系 语言理解 信息提取 记忆与注意 批判思维 实际解决问题 概率决策'.split(' '),Q=[]
+function add(m,t,question,opts,why,errors,mem=''){
+let id=Q.length, a=opts.map((o,i)=>({o,e:i?errors[i-1]:'正确'}))
+for(let i=3;i;i--){seed=seed*16807%2147483647;let j=Math.floor(seed/2147483647*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+Q.push({m,t,question,a,why,mem,id})}
+function row(m,t,s){
+s.trim().split('\n').forEach(line=>{let [q,...v]=line.split('|');add(m,t,q,v.slice(0,4),v[4],v.slice(5))})}
+row(0,'条件方向',`
+所有预约成功的人都会收到短信。小唐收到了短信。能确定什么？|无法确定预约是否成功|预约已成功|预约失败|所有收到短信的人都预约过|还可能有其他短信来源。|倒推条件|无据否定|扩大范围
+只有通过审核才能发布。稿件已发布。能确定什么？|通过了审核|没通过审核|无法判断是否通过|通过审核的稿件都已发布|审核是发布的必要条件。|无据否定|漏用必要条件|倒推条件
+仓库规定，易碎品一定贴红标。某箱没贴红标，规定严格执行。|该箱不是易碎品|该箱是易碎品|无法判断|红标箱一定易碎|没有必需的标记，就排除了易碎品。|忽略否定|漏用必要条件|倒推条件
+只要下雨，球赛就取消。今天没下雨。|球赛可能仍会取消|球赛一定举行|球赛一定取消|所有取消的比赛都遇上了雨|下雨只是取消的一个充分条件。|倒推条件|无据肯定|倒推条件
+所有获奖作品都入围了。部分入围作品是摄影作品。|获奖作品中可能没有摄影作品|必有摄影作品获奖|所有入围作品都获奖|摄影作品都入围了|两个子集可能没有交集。|强加交集|倒推条件|扩大范围`)
+row(0,'次序约束',`
+甲比乙早到，丙比甲晚到，丁比乙晚到。谁一定最早？|甲|乙|丙|丁|甲早于乙和丙，也通过乙早于丁。|颠倒次序|颠倒次序|漏看间接关系
+四本书从左到右摆放。蓝紧挨红的右侧，黄在红左侧，绿最右。左起第二本是？|红|黄|蓝|绿|唯一顺序是黄红蓝绿。|位置偏移|位置偏移|漏看固定位置
+五人排队，小周前面的人数是后面的三倍。小周第几位？|4|3|2|5|除去本人，前面3人，后面1人。|忽略本人|颠倒次序|忽略比例
+甲乙丙分别占用三个不同时间段，顺序未定。甲不能最早，乙必须比丙早。谁最早？|乙|甲|丙|不能确定|丙前面必有乙，甲也不能最早。|漏看限制|颠倒次序|未合并条件
+四人赛跑无并列。林快于王，陈快于赵，王快于赵。哪种名次安排可能成立？|王第二|赵第二|林第四|陈第四|林王陈赵可行，第二名并不唯一。|漏看间接关系|把可能当必然|把可能当必然`)
+row(0,'组合排除',`
+三盏灯恰有两盏亮。若甲亮则乙不亮。哪盏一定亮？|丙|甲|乙|没有|甲乙不能同时亮，必须有丙。|把可能当必然|把可能当必然|未合并条件
+三盒中只有一盒有球。甲说在乙盒，乙说不在乙盒，丙说在甲盒。恰一人说真话。|不在甲盒|在甲盒|一定在乙盒|一定在丙盒|甲乙说法相反，丙必说假话。|忽略真假数量|把可能当必然|把可能当必然
+三条路线至少开放一条。东线与西线要么同时开，要么同时关。南线已关闭。|东西线都开放|只有东线开放|只有西线开放|都关闭|南线关闭后，另两条必须一起开。|漏看联动|漏看联动|漏看下限
+四人中恰选两人。选甲必须选乙，丙丁不能同选。哪组不可能？|甲丙|乙丙|乙丁|甲乙|甲丙缺少乙。|倒推条件|倒推条件|忽略必要条件
+每人在茶和咖啡中只选一种。甲乙喝的不同，乙丙喝的不同，丁和甲喝的不同。谁与丁相同？|乙|甲|丙|无人|甲丙相同，乙丁相同。|漏看限制|漏看间接关系|未合并条件`)
+const arrows=['↑','↗','→','↘','↓','↙','←','↖'],R=n=>arrows[(n+80)%8]
+for(let [i,start,step,delta] of [[0,0,2,0],[1,5,-1,0],[2,1,1,1],[3,4,-2,-1],[4,0,1,2]]){
+let f=k=>start+k*step+k*(k-1)*delta/2,n=f(5)
+add(1,'方向变化','按规律补上下一个箭头。\n'+[0,1,2,3,4].map(k=>R(f(k))).join('　')+'　？',[n,n+2,n-1,n+4].map(R),'按顺时针为正，每次转动的45°格数依次为 '+[0,1,2,3,4].map(k=>step+k*delta).join('、')+'。',['偏顺时针90°','少转一格','方向相反'])}
+for(let i=0;i<5;i++){
+let f=x=>[8,4,2,1].map(b=>x&b?'●':'○').join(' '),op=(a,b)=>[a^b,a|b,a&b,a&~b,15^(a^b)][i],n=op(13,6)
+add(1,'图形叠加','每行前两组按同一规则生成第三组，问号处应填什么？\n'+[[12,10],[5,9],[13,6]].map(([a,b],k)=>f(a)+'　'+f(b)+'　'+(k==2?'？':f(op(a,b)))).join('\n'),[n,n^15,n^8,n^1].map(f),['两组颜色不同时为黑。','至少一组为黑就为黑。','两组都黑才为黑。','左黑右白才为黑。','两组颜色相同时为黑。'][i],['规则取反','首位不符','末位不符'])}
+for(let [i,d,k] of [[0,0,1],[1,2,2],[2,6,-1],[3,4,-2],[4,1,3]]){
+let a=d+3*k
+add(2,'视角转换','你面向'+['北','东','西','南','东北'][i]+'，连续三次向'+(k>0?'右':'左')+'转'+Math.abs(k)*45+'°。以纸面上方为北，最后面向哪里？',[a,a+2,a+4,a-1].map(R),'朝向依次是 '+[0,1,2,3].map(j=>R(d+j*k)).join('、')+'。',['偏右90°','方向相反','偏左45°'])}
+row(2,'空间变换',`
+正方形透明纸左上角有一点。先左右翻面，再在桌面上顺时针转90°。点在哪？|右下|右上|左下|左上|左上翻至右上，再转到右下。|只做第一步|旋转方向错|漏做变换
+正方形纸先左半向右折，再下半向上折。在折后小方形的中心打一个孔，展开有几个孔？|4|2|1|8|两道折痕都不经过孔，每次展开翻倍。|少算一次|漏做变换|多算一次
+骰子的相对面是1和6、2和5、3和4。顶面1，朝你的面2，右面3。将骰子向右滚动一格，顶面是？|4|3|2|6|左面转到顶部，左面与3相对。|旋转方向错|混淆轴线|方向相反
+从正上方看，四个格子的积木高度分别为前排2、1，后排1、3。正面看左右两列的轮廓高度分别是？|2、3|3、4|2、1|1、3|同列取最高值。|误用求和|只看前排|只看后排
+立方体六个面都刷漆，等分成27个小立方体。恰有两个面带漆的有几个？|12|8|6|18|每条棱中间一个，共12条棱。|误数顶点|误数面心|混入其他类别`)
+row(3,'比例与基数',`
+200元先涨20%再降20%，最后多少钱？|192|200|196|160|240乘0.8得192。|忽略基数变化|计算偏差|只做第二步
+某商品打八折后卖96元，原价多少元？|120|115.2|76.8|116|96除以0.8。|用现价作基数|折扣方向错|混淆百分比和金额
+合格率从60%升至75%，相对于原合格率提高了多少？|25%|15%|20%|75%|增加15个百分点，除以60%得25%。|混淆百分点|用新值作基数|只取末值
+甲比乙多25%，乙比甲少百分之几？|20%|25%|75%|80%|设乙为100，甲为125，差额25除以125。|忽略基数变化|取错补数|把剩余当减少
+一杯300克糖水含糖10%，加入100克清水，含糖比例变为？|7.5%|10%|6.67%|3.33%|糖仍为30克，总重400克。|忽略基数变化|按线性比例减|取错变化量`)
+row(3,'速率与边界',`
+等长的去程和回程，时速分别为30和60公里。全程平均时速多少公里？|40|45|50|35|各走60公里，共3小时。|直接平均|权重颠倒|计算偏差
+两人单干分别需要6天、3天，效率恒定且可相加。合作几天完成？|2|4.5|3|1.5|每天共完成六分之一加三分之一。|直接平均|只取最快|假设效率相等
+一排树从第一棵到第九棵共48米，等距。第三棵到第七棵多少米？|24|30|21.33|18|8个间隔，每个6米，取4个间隔。|把点当间隔|分母多算|间隔少算
+5台同速机器5分钟共做5件。每台独立生产，20台做20件需几分钟？|5|20|1.25|100|每台做一件要5分钟，20台同时做。|忽略并行|忽略任务量|重复相乘
+蜗牛爬10米高的杆，白天上3米，晚上滑下2米。第几天首次到顶？|8|10|9|7|第7夜后在7米，第8天白天抵达。|忽略终止条件|多算一轮|少算最后一天`)
+row(4,'语义范围',`
+“并非所有提交申请的人都参加了面试。”哪项意思相同？|至少一名申请者没面试|没有人参加面试|至少一人参加面试|多数人没面试|否定全体只需一个反例。|扩大否定|取反错误|扩大范围
+“本店仅在周末提供早餐。”据此可知？|能在本店吃到店供早餐的日子必是周末|每个周末都提供早餐|周末只提供早餐|工作日不营业|仅在限制的是供应时间。|倒推条件|修饰对象错|扩大范围
+“他没有说方案一定失败。”哪项最准确？|不能确定他是否认为方案会成功|他确信方案成功|他认为一定失败但没说|他从没谈过这个方案|没有这样说，无法推出内心判断。|过度推断|过度推断|扩大否定
+“除周三外，本周每天至少有一个窗口值班。”能确定什么？|周四有窗口值班|周三一定有窗口值班|每天全部窗口值班|周四只有一个窗口值班|至少一个包括多个。|忽略例外|扩大范围|把下限当精确值
+“尚未发现证据表明该办法无效。”最接近原意的是？|目前没找到证明无效的证据|已经证实有效|已经证实无效|永远无法判断|缺乏反面证据不等于已证实。|把未知当证实|否定层次错|扩大时间范围`)
+row(4,'主旨与指代',`
+书店延长了营业时间，夜间客流却没增加。访谈发现，末班车太早才是读者的顾虑。作者最想说明什么？|延时营业未解决交通限制|读者普遍不喜欢夜读|应该缩短营业时间|所有书店都应配班车|末句点明延时无效的具体障碍。|无据归因|擅加建议|扩大范围
+“清单能防止遗漏，但一旦把勾选当成完成，清单本身就会掩盖问题。”重点是？|勾选后仍应核实实际完成情况|清单毫无价值|清单越长越好|清单可以防遗漏|转折后强调形式不能代替结果。|绝对化|无据推断|只看前半句
+“老街修复保留了原有砖墙，却把菜场换成了纪念品店。老住户说，街还在，生活没了。”生活没了指什么？|日常生活场景消失|街道被拆|街上无人居住|建筑年代无法考证|菜场的改变说明生活功能流失。|忽略上下文|过度推断|偏离主题
+“比起把每次投诉都处理得快，弄清同一问题为何反复发生更重要。”作者更看重什么？|找出重复投诉的根源|停止处理投诉|缩短每次回复时间|统计来电总数|比较句后项是重点。|绝对化|主次颠倒|偏离主题
+“有人担心共享工具容易损坏。试点记录显示，工具基本完好，倒是经常找不到归还点。”哪项概括最准确？|试点更突出的问题是归还不便|担心损坏已成事实|工具从未损坏|共享模式无法推广|区分担忧与实际观察。|混淆观点事实|绝对化|过度推断`)
+for(let i=0;i<5;i++){
+let [title,unit,rows,ask,ans,why,err]=[
+['配送记录','发出 / 退回', ['甲 100 / 8','乙 60 / 6','丙 200 / 12','丁 80 / 4'],'退回比例最高的是？',['乙','丙','甲','丁'],'退回率依次为8%、10%、6%、5%。',['只比总量','比率算错','方向颠倒']],
+['班车时刻','出发 / 到达',['甲 8:00 / 9:10','乙 8:15 / 9:00','丙 8:20 / 8:55','丁 8:30 / 9:05'],'8:16到车站，最早能到目的地的班次是？',['丙','乙','甲','丁'],'甲乙已发车，丙到得更早。',['漏看出发限制','漏看出发限制','比较错列']],
+['月销量','上月 / 本月',['甲 40 / 60','乙 10 / 20','丙 90 / 105','丁 60 / 55'],'销量增加件数最多的是？',['甲','乙','丙','丁'],'增量依次为20、10、15、−5。',['只比增速','只比总量','方向颠倒']],
+['场地','容量 / 每小时费用',['甲 18 / 80','乙 20 / 95','丙 24 / 110','丁 30 / 130'],'22人用两小时，满足容量的最低总价是多少元？',['220','190','110','260'],'丙是容量够的最便宜场地，每小时110元。',['漏看容量','漏乘时长','忽略最低要求']],
+['收支','收入 / 支出',['甲 68 / 50','乙 82 / 71','丙 59 / 38','丁 90 / 75'],'结余最多的是？',['丙','丁','甲','乙'],'结余依次为18、11、21、15。',['只比总量','差值比较错','方向颠倒']]
+][i];add(5,'筛选与比较',title+'（'+unit+'）\n'+rows.join('\n')+'\n'+ask,ans,why,err)}
+row(5,'多条件读取',`
+票价40元，儿童半价，周二每张减5元，先折后减。周二两大一小共多少元？|85|95|87.5|100|35加35加15。|只减一次|优惠顺序错|漏算优惠
+图书馆周一闭馆，周二至周五9至18点，周末10至16点，闭馆前30分钟停止入馆。哪次能入馆？|周五17:20|周六9:50|周二17:45|周一11:00|周五17:30前可入馆。|混淆时段|漏看截止时间|漏看例外
+店内满100元免运费，按优惠后金额计算，未满收8元。原价120元，用25元券，实付多少元？|103|95|128|100|优惠后95元，不免运费。|用原价判门槛|漏算优惠|误用门槛
+每人可借5本，已借3本，今天先还2本再借。今天最多新借几本？|4|2|5|3|还后持有1本，还可借4本。|漏看归还|只取上限|混淆已借与可借
+两组各有20人，其中甲组12人通过，乙组15人通过。两组无重复。总通过率是多少？|67.5%|75%|60%|65%|27除以40。|只看乙组|只看甲组|计算偏差`)
+for(let s of ['58319','741629','3085174','69280531','417936028']){
+let a=s.split(''),swap=i=>{let b=a.slice();[b[i],b[i+1]]=[b[i+1],b[i]];return b.join('')}
+add(6,'瞬时顺序','刚才显示的数字顺序是？',[s,swap(0),swap(2),swap(s.length-2)],'原序列为 '+s+'。',['开头换位','中段换位','末尾换位'],a.join(' '))}
+for(let s of ['MB7K39','93617352','FK38PD62','462951073','BA83DN56Q2']){
+let a=s.split(''),swap=i=>{let b=a.slice();[b[i],b[i+1]]=[b[i+1],b[i]];return b.join('')}
+add(6,'细节核对','哪一项与样本完全一致？\n'+s,[s,swap(0),swap(3),swap(s.length-2)],'逐位核对原串 '+s+'。',['开头换位','中段换位','末尾换位'])}
+row(7,'因果与样本',`
+常去健身房的人睡眠更好。有人据此说办卡能改善睡眠。最关键的疑问是？|两组人原本的作息是否不同|健身房装修贵不贵|办卡人数够不够多|健身教练是否也办卡|原有作息可能同时影响健身和睡眠。|无关变量|只看样本量|对象偏移
+商店换招牌后销量增加，同一天附近地铁开通。哪项最能帮助分辨招牌的作用？|比较附近同样受益但没换招牌的相似门店同期变化|统计新招牌颜色|只看换后销售额|问设计师是否满意|相似对照可帮助排除共同客流变化。|无关变量|缺少对照|依赖主观意见
+在付费会员群里调查，九成人觉得会员值。要判断所有试用者的态度，最缺什么？|未付费试用者的反馈|更多同群会员|群主意见|会员入群日期|未付费者系统性缺席。|只看样本量|依赖权威|无关变量
+某路口安装设备后事故从8次降到4次，同时车流量减半。按每万辆车事故数看，结果如何？|不变|减少一半|增加一倍|证明设备无用|分子分母同比例下降，无法据此判定因果。|忽略分母|方向颠倒|过度归因
+团队里主动报名上课的人业绩更好。怎样更可靠地检验课程效果？|在志愿者中随机分组，一组先上课一组稍后上，比较同期变化|只采访优秀学员|扩大原调查人数|看讲师履历|随机分组有助于减少原有差异。|选择偏差|只看样本量|依赖权威`)
+row(7,'证据强度',`
+有人断言所有金属盒都比塑料盒重。什么证据足以推翻？|一个金属盒比某个塑料盒轻|一百个重金属盒|金属盒平均更重|有人更喜欢塑料盒|全称断言只需一个反例即可推翻。|寻找支持证据|混淆平均和全部|无关偏好
+某应用声称能让多数用户每天节约至少10分钟。以下哪项最直接支持？|代表性样本中65%的人实测每天节约至少10分钟|全体平均节约12分钟|下载量第一|一位用户节约1小时|平均值可能被少数极端值拉高。|混淆均值和多数|依赖人气|以个例代整体
+两篇报道都引用同一份未经核实的爆料。它们提供了几条独立的原始消息来源？|1|2|0|无法判断是否同源|报道虽有两篇，源头只有一个。|重复计证据|混淆可靠性和数量|忽略同源信息
+“改版后投诉少了，所以服务更好了。”哪项最削弱该结论？|投诉入口被藏到了五级菜单|客服培训增加|网站换了颜色|用户满意度也升高|投诉渠道变难会影响记录数量。|方向相反|无关变量|方向相反
+商家声称电池在任何室温下都能用满10小时。哪项最有力地反驳？|按规定使用的合格电池在22℃实测仅8小时|零下20℃只能用5小时|测了100次均为11小时|用户抱怨价格太高|反例必须在声明的适用条件内。|忽略适用条件|寻找支持证据|偏离主题`)
+row(8,'任务安排',`
+只有一台打印机。甲需4分钟，6分钟内交，乙需2分钟，3分钟内交。都已就绪且不可中断。怎样都准时？|乙后甲|甲后乙|等2分钟再先乙|等1分钟再先甲|乙在第2分钟、甲在第6分钟完成。|忽略近期限|忽略等待|忽略近期限
+烧水8分钟可无人值守，切菜6分钟，水开且菜切好后煮4分钟。最快几分钟？|12|18|10|14|烧水与切菜并行，等较慢的结束再煮。|未利用并行|忽略前置条件|部分并行
+9点出门，先去柜台取件再去车站。两段路各15分钟，取件10分钟。到站后至少留5分钟才能上车。最早可坐哪班？|9:45|9:30|9:40|10:00|9:40到站，加5分钟。|漏算办理|漏算缓冲|过度预留
+两人分做甲乙两项，必须各做一项。小林做甲需3分钟、乙需4分钟，小王做甲需5分钟、乙需12分钟。同时开始，最快全部做完需多久？|5分钟|12分钟|3分钟|9分钟|小林做乙，小王做甲，取两人用时较大值。|只优化单人|只看最快任务|未利用并行
+装货需2小时，车辆检查需1小时，二者可同时进行。两项结束后行车3小时。要在16点前或正好16点到达，最晚几点开始装货？|11点|10点|12点|13点|16点倒推3小时再倒推2小时。|未利用并行|忽略最长任务|漏算装货`)
+row(8,'约束取舍',`
+买够至少11瓶水，单瓶3元，6瓶装15元，可多买。最低花费？|30元|33元|28元|31元|两包或一包加五瓶都是30元。|忽略组合优惠|低估需求|未取最小值
+一次最多运90公斤，四件物品分别为55、45、35、25公斤，不可拆。最少运几次？|2|3|4|1|55配35，45配25。|未优化组合|忽略拼装|超过容量
+只允许做一次对照，想检验灯泡不亮是否因为灯泡坏了，已知备用灯泡正常。哪种做法最能单独检验灯泡因素？|同一灯座同一供电条件只换灯泡|灯泡和灯座一起换|把备用灯泡拿到别处试|只看灯泡外观|仅改变待检验因素。|同时改多项|未测试原条件|用间接线索替代验证
+需给四人各一份不同文件，手上有四个已封好的同款信封。标签有一对互换，其余正确。打开甲发现是乙的文件。还应交换哪两个标签？|甲和乙|甲和丙|乙和丁|必须全部打开|只有一对互换，乙信封必装甲。|漏看互换关系|漏看互换关系|过度核验
+三家店卖同一件商品，甲98元包邮，乙85元运费15元，丙105元满100减10包邮。只买一件，实付最低的是？|丙|乙|甲|甲丙同价|实付分别为98、100、95元。|忽略附加费用|漏算优惠|计算偏差`)
+row(9,'概率与收益',`
+公平硬币连续5次正面，第6次正面概率是多少？|50%|小于50%|大于50%|1/64|独立投掷，已知前五次不改变下一次。|认为会自动补偿|认为趋势延续|混淆联合概率
+袋中3红2蓝，随机取一球不放回，已知是红色。再取红色概率？|1/2|3/5|2/5|3/4|剩2红2蓝。|未更新样本|只更新分子|只更新分母
+重复很多次，只求每次平均收入最高。选哪种？|一半机会得22元，否则0元|固定得10元|一成机会得90元，否则0元|八成机会得12元，否则0元|期望依次为11、10、9、9.6元。|偏向确定收益|只看最高回报|只看中奖率
+1000件商品中有10件次品。检测标记了全部10件次品和90件正品。随机抽一件被标记的商品，是次品的概率？|10%|100%|1%|90%|被标记的100件中10件是次品。|倒置条件概率|忽略筛选|取错补数
+两次独立抽奖，每次中奖概率20%。至少中一次的概率？|36%|40%|4%|64%|1减去两次都不中的概率0.8乘0.8。|重复计算交集|误求同时中奖|取错补数`)
+</script><script>const app=document.querySelector('#app'),clock=document.querySelector('#clock'),key='ten.v1',L='ABCD',fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0'),right=q=>q.a.findIndex(x=>x.e==='正确')
+let s=null,mode='home',last=Date.now()
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{document.querySelector('#warn').innerText='当前浏览器无法保存，退出会丢失进度。'}}
+function home(){
+app.innerHTML='<section><svg id="art" viewBox="0 0 320 120">'+Array.from({length:23},(_,i)=>'<ellipse cx="'+(72+i*8)+'" cy="60" rx="56" ry="28" transform="rotate('+(i*6-60)+' '+(72+i*8)+' 60)" fill="none" stroke="hsl('+(158+i*2)+' 78% 74%)" stroke-width="1.5"/>').join('')+'</svg><small>中文版　/　个人自测</small><h1>综合认知能力测试</h1><div class="row"><div><b>100</b> 题</div><div><b>100</b> 分钟</div><div><b>10</b> 个维度</div></div></section><div class="panel"><b>开始前</b><p>准备纸笔，找个安静的地方。独立作答，不查资料。记忆题请勿抄录，材料只展示一次。</p><p>选完再点下一题。拿不准时标记“没把握”，不影响分数。进度保存在当前浏览器，离开仍计时，到时自动交卷。</p><small>原创练习，按答对题数计分，无智商分数或人群排名。</small></div><button class="main wide" onclick="start()">开始测试</button><details><summary>查看题目分布</summary>'+names.map((n,m)=>n+' · '+Q.filter(q=>q.m===m).length+' 题').join('<br>')+'</details>'}
+function start(){let t=Date.now();s={start:t,end:t+6000000,i:0,a:{},u:{},mem:{},time:Array(100).fill(0)};last=t;go(0);tick()}
+function count(){let now=Date.now();if(s&&!s.done&&mode==='q'&&!document.hidden)s.time[s.i]+=Math.max(0,Math.min(now,s.end)-last);last=now}
+function tick(){count();if(!s||s.done)return;let n=Math.ceil((s.end-Date.now())/1000);clock.textContent=fmt(Math.max(n,0));if(n<=0)return finish();if(mode==='q'&&s.mem[s.i]&&document.getElementById('sec')){let left=Math.ceil((s.mem[s.i]-Date.now())/1000);if(left<=0)go(s.i);else document.getElementById('sec').textContent=left}}
+function go(i){count();mode='q';s.i=i;save();let q=Q[i],n=Object.keys(s.a).length
+let html='<div class="row"><b>'+(i+1)+' / 100　'+names[q.m]+'</b><button class="plain" onclick="card()">答题卡 · '+n+'</button></div><div class="track"><div style="width:'+n+'%"></div></div>'
+if(q.mem&&(!s.mem[i]||s.mem[i]>Date.now()))html+='<div class="panel">'+(!s.mem[i]?'<h2>记住数字顺序</h2><p>点击后显示 5 秒，消失后选择原序列。不能重新查看。</p><button class="main wide" onclick="showMem()">开始记忆</button>':'<div style="text-align:center"><small>剩余 <span id="sec">5</span> 秒</small><h2 style="font:600 clamp(20px,6vw,30px) monospace">'+q.mem+'</h2></div>')+'</div>'
+else html+='<div class="question">'+q.question.split('\n').map((v,k)=>q.m===1&&k?'<div class="figure">'+v.replaceAll(' ','')+'</div>':v).join(q.m===1?'':'\n')+'</div>'+q.a.map((v,j)=>'<button class="opt '+(s.a[i]===j?'on':'')+'" onclick="choose('+j+')"><b>'+L[j]+'</b>'+v.o+'</button>').join('')+'<button class="plain" onclick="flag()">'+(s.u[i]?'☑':'☐')+' 没把握</button>'
+app.innerHTML=html+'<div class="row" style="margin-top:22px"><button '+(!i?'disabled':'')+' onclick="go('+(i-1)+')">上一题</button><button class="main" onclick="'+(i===99?'card()':'go('+(i+1)+')')+'">'+(i===99?'检查并交卷':'下一题')+'</button></div>';scrollTo(0,0)}
+function choose(j){if(Date.now()>=s.end)return finish();s.a[s.i]=j;go(s.i)}
+function flag(){s.u[s.i]=!s.u[s.i];go(s.i)}
+function showMem(){s.mem[s.i]=Date.now()+5000;go(s.i)}
+function card(){count();save();mode='card';app.innerHTML='<div class="row"><h2>答题卡</h2><button onclick="go(s.i)">返回</button></div><p>绿色已答 · 黄线没把握 · 未答 '+(100-Object.keys(s.a).length)+' 题</p><div class="grid">'+Q.map((q,i)=>'<button class="'+(i in s.a?'on ':'')+(s.u[i]?'flag':'')+'" onclick="go('+i+')">'+(i+1)+'</button>').join('')+'</div><button class="main wide" onclick="if(confirm(\'还有 '+(100-Object.keys(s.a).length)+' 题未答。交卷后不能修改，确定交卷？\'))finish()">交卷</button>';scrollTo(0,0)}
+function finish(){count();s.done=Math.min(Date.now(),s.end);save();report()}
+function report(){mode='report';clock.textContent='已交卷';let ok=q=>right(q)===s.a[q.id],num=Q.filter(ok).length,err={},wrong=Q.filter(q=>!ok(q)&&q.id in s.a),miss=100-num-wrong.length
+wrong.forEach(q=>{let e=q.a[s.a[q.id]].e;(err[e]??=[]).push(q.id+1)})
+let rep=Object.entries(err).filter(x=>x[1].length>=2).sort((a,b)=>b[1].length-a[1].length),summary='十维综合认知测试 v1　'+num+'/100　用时 '+fmt(Math.floor((s.done-s.start)/1000))+'　未答 '+miss+' 题'
+let html='<section><small>本次答对</small><h1>'+num+' / 100</h1>用时 '+fmt(Math.floor((s.done-s.start)/1000))+'　错 '+wrong.length+'　未答 '+miss+'</section><button class="main wide" onclick="copyResult()">复制完整报告</button><div id="out"></div><div class="panel">'
+names.forEach((n,m)=>{let qs=Q.filter(q=>q.m===m),a=qs.filter(ok).length,t=fmt(Math.round(qs.reduce((v,q)=>v+s.time[q.id],0)/1000));summary+='\n'+n+' '+a+'/'+qs.length+' 用时 '+t;html+='<div class="row"><b>'+n+'</b><small>'+t+'　'+a+'/'+qs.length+'</small></div><div class="track"><div style="width:'+a/qs.length*100+'%"></div></div>'})
+let uncertain=Q.filter(q=>s.u[q.id]&&q.id in s.a),note='标记没把握的 '+uncertain.length+' 题中答对 '+uncertain.filter(ok).length+' 题。未标记却答错 '+wrong.filter(q=>!s.u[q.id]).length+' 题。'
+html+='</div><div class="panel"><b>值得复查的选择</b><p>'+note+'</p>';summary+='\n'+note
+for(let [e,ids] of rep){let line=e+' · 第 '+ids.join('、')+' 题';html+='<p>'+line+'</p>';summary+='\n'+line}
+html+=(rep.length?'':'<p>没有重复出现的同类错误线索。</p>')+'<small>线索只表示选项符合某种思路，也可能是误触或猜测。各维度难度不同，不宜据此断定天赋。分项用时仅计前台答题，可能有误差。</small></div><h2>逐题复盘</h2>'
+summary+='\n题号 选择/参考 秒数（? 表示没把握）'
+for(let q of Q){let i=q.id,j=s.a[i],v=q.a[j],line=(i+1)+' '+(L[j]||'-')+'/'+L[right(q)]+' '+Math.round(s.time[i]/1000)+'s'+(s.u[i]?' ?':'')+' '+q.t+' '+(v?.e||'未答');summary+='\n'+line+(!ok(q)?' ['+(v?.o||'未答')+' → '+q.a[right(q)].o+'] '+q.why:'');html+='<details><summary>'+(i+1)+'　'+q.t+'　'+(ok(q)?'✓':'<em>'+(v?.e||'未答')+'</em>')+(s.u[i]?'　?':'')+'</summary><p style="white-space:pre-wrap">'+q.question+'</p>所选 '+(v?.o||'未答')+'<br>参考 '+q.a[right(q)].o+'<p>'+q.why+'</p></details>'}
+window.result=summary;app.innerHTML=html+'<button class="wide" onclick="if(confirm(\'将清除本次报告，请先复制保存。确定重测？\')){localStorage.removeItem(key);location.reload()}">重新测试</button>';scrollTo(0,0)}
+async function copyResult(){let o=document.querySelector('#out');try{await navigator.clipboard.writeText(window.result);o.textContent='已复制，粘贴到聊天框即可。'}catch{o.innerHTML='<p>请长按文本，全选并复制。</p><textarea readonly></textarea>';let a=o.querySelector('textarea');a.value=window.result;a.select()}}
+document.addEventListener('visibilitychange',()=>{last=Date.now();save();tick()});window.addEventListener('pagehide',save)
+if(!s)home();else if(s.done)report();else{tick();if(!s.done)go(s.i)}setInterval(tick,250)
+</script></html>
